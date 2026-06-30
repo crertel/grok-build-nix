@@ -108,6 +108,16 @@
         default = self.apps.${system}.grok-build;
       });
 
+      devShells = forAllSystems (system: {
+        default =
+          let
+            pkgs = nixpkgs.legacyPackages.${system};
+          in
+          pkgs.mkShell {
+            packages = [ self.packages.${system}.grok-build ];
+          };
+      });
+
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }
